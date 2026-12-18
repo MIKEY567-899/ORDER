@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORDER - Anime Discovery Website</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+ 
+  <style>
+    .quiz { counter-reset: score; }
+    .quiz .right:checked { counter-increment: score; }
+    .quiz .yes, .quiz .no { display: none; }
+    .quiz fieldset:has(.right:checked) .yes,
+    .quiz fieldset:has(.wrong:checked) .no { display: block; }
+    .quiz .score::after { content: counter(score) " / 5"; }
+
+   
+  html:has(#darkmode:checked) body {
+  background:
+    linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.72)),
+    url("images/background.jpg") center top / contain no-repeat fixed,
+    #000;
+  } 
+  
+    html:has(#darkmode:not(:checked)) {
+      color-scheme: light;
+      --bs-body-color: #212529; --bs-body-color-rgb: 33,37,41;
+      --bs-body-bg: #fff; --bs-body-bg-rgb: 255,255,255;
+      --bs-emphasis-color: #000; --bs-emphasis-color-rgb: 0,0,0;
+      --bs-secondary-color: rgba(33,37,41,.75); --bs-secondary-color-rgb: 33,37,41;
+      --bs-secondary-bg: #e9ecef; --bs-secondary-bg-rgb: 233,236,239;
+      --bs-tertiary-bg: #f8f9fa; --bs-tertiary-bg-rgb: 248,249,250;
+      --bs-border-color: #dee2e6; --bs-border-color-translucent: rgba(0,0,0,.175);
+      --bs-heading-color: inherit;
+      --bs-link-color: #0d6efd; --bs-link-color-rgb: 13,110,253;
+      --bs-link-hover-color: #0a58ca; --bs-link-hover-color-rgb: 10,88,202;
+    }
+  </style>
+</head>
+<body>
+
+
+<nav class="navbar bg-body-tertiary border-bottom">
+  <div class="container flex-wrap gap-2">
+    <a class="navbar-brand fw-bold" href="#home" style="letter-spacing:.14em">ORDER <span class="text-danger">&#38918;</span></a>
+    <div class="form-check form-switch order-md-last">
+      <input class="form-check-input" type="checkbox" role="switch" id="darkmode" checked autocomplete="off">
+      <label class="form-check-label" for="darkmode">Dark mode</label>
+    </div>
+
+    <ul class="nav flex-wrap">
+      <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="#genres">Genres</a></li>
+      <li class="nav-item"><a class="nav-link" href="#anime">Anime</a></li>
+      <li class="nav-item"><a class="nav-link" href="#guide">Guide</a></li>
+      <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+      <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container py-4">
+
+  
+  <header id="home" class="p-4 p-md-5 mb-5 rounded-4 bg-body-tertiary border">
+    <div class="row align-items-center g-4">
+    <div class="col-lg-6">
+    <p class="text-uppercase fw-bold small text-danger mb-2">Anime, in a clear order</p>
+    <h1 class="display-5 fw-bold">Find your next anime in under a minute.</h1>
+    <p class="lead text-body-secondary">Pick a genre, read a short spoiler-free summary and keep track of what you want to watch. In Japanese, &#38918; (jun) means order.</p>
+    <a href="#anime" class="btn btn-warning btn-lg me-2 mb-2">Start exploring</a>
+    <a href="#genres" class="btn btn-outline-secondary btn-lg mb-2">Browse genres</a>
+    </div>
+    <div class="col-lg-6">
+    <img src="images/hero-freedom.jpg" class="img-fluid rounded-3" alt="Freedom wallpaper with Luffy and Eren over manga panels">
+    </div>
+    </div>
+  </header>
+
+  
+  <section id="genres" class="mb-5">
+    <h2 class="fw-bold">Browse by genre</h2>
+    <p class="text-body-secondary">Each button jumps to that genre in the list below.</p>
+    <div class="row row-cols-2 row-cols-md-4 g-2">
+        <div class="col"><a class="btn w-100 text-start py-3 fw-bold" href="#g-action" style="background:#e5484d;color:#0c1230">Action</a></div>
+        <div class="col"><a class="btn w-100 text-start py-3 fw-bold" href="#g-adventure" style="background:#f2872e;color:#0c1230">Adventure</a></div>
+        <div class="col"><a class="btn w-100 text-start py-3 fw-bold" href="#g-fantasy" style="background:#9b6dff;color:#0c1230">Fantasy</a></div>
+        <div class="col"><a class="btn w-100 text-start py-3 fw-bold" href="#g-sports" style="background:#3dbb6a;color:#0c1230">Sports</a></div>
+        <div class="col"><a class="btn w-100 text-start py-3 fw-bold" href="#g-comedy" style="background:#f0c43a;color:#0c1230">Comedy</a></div>
+        <div class="col"><a class="btn w-100 text-start py-3 fw-bold" href="#g-slice" style="background:#ee7fb4;color:#0c1230">Slice of life</a></div>
+        <div class="col"><a class="btn w-100 text-start py-3 fw-bold" href="#g-mystery" style="background:#3a5ba9;color:#ffffff">Mystery</a></div>
+        <div class="col"><a class="btn w-100 text-start py-3 fw-bold" href="#g-scifi" style="background:#5ec3f0;color:#0c1230">Science fiction</a></div>
+    </div>
+  </section>
+
+  
+  <section id="anime" class="mb-5">
+    <h2 class="fw-bold">Anime list</h2>
+    <p class="text-body-secondary">Press <strong>View more</strong> for the summary. Use <strong>Want to watch</strong> to mark titles for this visit.</p>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+
+      <div class="col" id="g-action">
+        <div class="card h-100">
+         
+          <img src="images/naruto.jpg" class="card-img-top" alt="Naruto logo" style="height:150px;object-fit:contain;background:#000">
+          <div class=" card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#e5484d;color:#0c1230">Action</span> 
+            <span class="badge rounded-pill" style="background:#f2872e;color:#0c1230">Adventure</span></div>
+            <h3 class="h6 card-title">Naruto</h3>
+            <p class="small text-body-secondary">220 episodes &middot; &#9733; 8.0</p>
+           
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A lonely young ninja is ignored by his village and dreams of becoming its leader. Training, rivals and new friends push him forward.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Demon Slayer, One Piece, Hunter x Hunter</p>
+            </details>
+            <input type="checkbox" class="btn-check" id="s-naruto" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-naruto">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://naruto-official.com/en" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Naruto">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100">
+         
+          <img src="images/demon-slayer.jpg" class="card-img-top" alt="Demon Slayer logo" style="height:150px;object-fit:contain;background:#0e0e0e">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#e5484d;color:#0c1230">Action</span> <span class="badge rounded-pill" style="background:#9b6dff;color:#0c1230">Fantasy</span></div>
+            <h3 class="h6 card-title">Demon Slayer</h3>
+            <p class="small text-body-secondary">26 (Season 1) episodes &middot; &#9733; 8.4</p>
+          
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A kind boy joins a group of sword fighters after his family is attacked, hoping to find a cure for his younger sister.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 16+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Naruto, One Piece, Hunter x Hunter</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-demon-slayer" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-demon-slayer">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://demonslayer-anime.com/" target="_blank" rel="noopener noreferrer" aria-label="Official Website for Demon Slayer">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col" id="g-adventure">
+        <div class="card h-100">
+         
+          <img src="images/one-piece.jpg" class="card-img-top" alt="One Piece wallpaper" style="height:150px;object-fit:contain;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#f2872e;color:#0c1230">Adventure</span> <span class="badge rounded-pill" style="background:#e5484d;color:#0c1230">Action</span> <span class="badge rounded-pill" style="background:#f0c43a;color:#0c1230">Comedy</span></div>
+            <h3 class="h6 card-title">One Piece</h3>
+            <p class="small text-body-secondary">1000+ episodes &middot; &#9733; 8.7</p>
+           
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A cheerful boy with a stretchy body gathers a crew and sails across dangerous seas in search of a legendary treasure.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Naruto, Demon Slayer, Hunter x Hunter</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-one-piece" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-one-piece">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://one--piece-com.translate.goog/index.html?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for One Piece">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100">
+          
+          <img src="images/hunter-x-hunter.jpg" class="card-img-top" alt="Hunter x Hunter logo" style="height:150px;object-fit:contain;background:#000">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#f2872e;color:#0c1230">Adventure</span> <span class="badge rounded-pill" style="background:#9b6dff;color:#0c1230">Fantasy</span> <span class="badge rounded-pill" style="background:#e5484d;color:#0c1230">Action</span></div>
+            <h3 class="h6 card-title">Hunter x Hunter</h3>
+            <p class="small text-body-secondary">148 episodes &middot; &#9733; 9.0</p>
+           
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A boy sets out to become a Hunter, an expert explorer licensed to take on dangerous quests, and hopes to find his father.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Naruto, Demon Slayer, One Piece</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-hunter-x-hunter" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-hunter-x-hunter">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://www.viz.com/hunter-x-hunter" target="_blank" rel="noopener noreferrer" aria-label="Official Website for Hunter x Hunter">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col" id="g-fantasy">
+        <div class="card h-100">
+         
+          <img src="images/frieren.jpg" class="card-img-top" alt="Frieren: Beyond Journey's End logo" style="height:150px;object-fit:contain;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#9b6dff;color:#0c1230">Fantasy</span> <span class="badge rounded-pill" style="background:#f2872e;color:#0c1230">Adventure</span> <span class="badge rounded-pill" style="background:#ee7fb4;color:#0c1230">Slice of life</span></div>
+            <h3 class="h6 card-title">Frieren: Beyond Journey's End</h3>
+            <p class="small text-body-secondary">28 episodes &middot; &#9733; 9.3</p>
+          
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">An elf mage who lives for centuries travels again after her hero friends grow old, trying to understand the people she once walked beside.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Naruto, Demon Slayer, One Piece</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-frieren" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-frieren">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://frieren--anime-jp.translate.goog/?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Frieren: Beyond Journey&#x27;s End">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100">
+         
+          <img src="images/fma.jpg" class="card-img-top" alt="Fullmetal Alchemist: Brotherhood logo" style="height:150px;object-fit:contain;background:#000">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#9b6dff;color:#0c1230">Fantasy</span> <span class="badge rounded-pill" style="background:#e5484d;color:#0c1230">Action</span> <span class="badge rounded-pill" style="background:#f2872e;color:#0c1230">Adventure</span></div>
+            <h3 class="h6 card-title">Fullmetal Alchemist: Brotherhood</h3>
+            <p class="small text-body-secondary">64 episodes &middot; &#9733; 9.1</p>
+            
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">Two brothers use alchemy on a long journey to repair the heavy price of a forbidden experiment, and uncover a secret about their country.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Naruto, Demon Slayer, One Piece</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-fma" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-fma">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://fullmetalalchemistusa.com/" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Fullmetal Alchemist: Brotherhood">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col" id="g-sports">
+        <div class="card h-100">
+          
+          <img src="images/haikyu.jpg" class="card-img-top" alt="Haikyu!! manga collage with logo" style="height:150px;object-fit:cover;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#3dbb6a;color:#0c1230">Sports</span> <span class="badge rounded-pill" style="background:#f0c43a;color:#0c1230">Comedy</span></div>
+            <h3 class="h6 card-title">Haikyu!!</h3>
+            <p class="small text-body-secondary">25 (Season 1) episodes &middot; &#9733; 8.4</p>
+           
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A short boy with huge ambition joins a school volleyball team and has to learn to play beside a talented rival.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> One Piece, Blue Lock, Spy x Family</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-haikyu" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-haikyu">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://haikyu-jp.translate.goog/?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc" target="_blank" rel="noopener noreferrer" aria-label="Official Website for Haikyu!!">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100">
+         
+          <img src="images/blue-lock.jpg" class="card-img-top" alt="Blue Lock team artwork with logo" style="height:150px;object-fit:cover;object-position:center 85%;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#3dbb6a;color:#0c1230">Sports</span></div>
+            <h3 class="h6 card-title">Blue Lock</h3>
+            <p class="small text-body-secondary">24 episodes &middot; &#9733; 8.2</p>
+           
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">Young strikers enter a harsh training programme built to produce Japan's most daring football forward.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 16+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Haikyu!!</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-blue-lock" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-blue-lock">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://bluelock-anime-en.com/#videos" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Blue Lock">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col" id="g-comedy">
+        <div class="card h-100">
+          
+          <img src="images/spy-x-family.jpg" class="card-img-top" alt="Spy x Family artwork with logo" style="height:150px;object-fit:cover;object-position:center 15%;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#f0c43a;color:#0c1230">Comedy</span> <span class="badge rounded-pill" style="background:#e5484d;color:#0c1230">Action</span></div>
+            <h3 class="h6 card-title">Spy x Family</h3>
+            <p class="small text-body-secondary">25 (Season 1) episodes &middot; &#9733; 8.6</p>
+           
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A spy builds a pretend family for a mission. His adopted daughter can read minds and his wife has a secret job, and nobody knows about the others.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Naruto, Demon Slayer, One Piece</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-spy-x-family" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-spy-x-family">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://spy--family-net.translate.goog/?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Spy x Family">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100">
+         
+          <img src="images/gintama.jpg" class="card-img-top" alt="Gintama logo with Gintoki" style="height:150px;object-fit:cover;object-position:center 20%;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#f0c43a;color:#0c1230">Comedy</span> <span class="badge rounded-pill" style="background:#e5484d;color:#0c1230">Action</span> <span class="badge rounded-pill" style="background:#5ec3f0;color:#0c1230">Science fiction</span></div>
+            <h3 class="h6 card-title">Gintama</h3>
+            <p class="small text-body-secondary">201 episodes &middot; &#9733; 8.9</p>
+           
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">In a city taken over by aliens, a lazy swordsman takes odd jobs. Silly parody and sudden sword fights share the same episode.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 16+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Naruto, Demon Slayer, One Piece</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-gintama" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-gintama">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://www-anime--gintama-com.translate.goog/?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Gintama">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col" id="g-slice">
+        <div class="card h-100">
+         
+          <img src="images/barakamon.jpg" class="card-img-top" alt="Barakamon artwork with Handa and Naru" style="height:150px;object-fit:cover;object-position:center 35%;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#ee7fb4;color:#0c1230">Slice of life</span> <span class="badge rounded-pill" style="background:#f0c43a;color:#0c1230">Comedy</span></div>
+            <h3 class="h6 card-title">Barakamon</h3>
+            <p class="small text-body-secondary">12 episodes &middot; &#9733; 8.3</p>
+            
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A young calligrapher moves to a quiet island village and slowly learns new things from the cheerful locals and their children.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> One Piece, Frieren: Beyond Journey's End, Haikyu!!</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-barakamon" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-barakamon">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://yenpress.com/series/barakamon" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Barakamon">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100">
+        
+          <img src="images/laid-back-camp.jpg" class="card-img-top" alt="Laid-Back Camp characters with logo" style="height:150px;object-fit:cover;object-position:center 10%;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#ee7fb4;color:#0c1230">Slice of life</span></div>
+            <h3 class="h6 card-title">Laid-Back Camp</h3>
+            <p class="small text-body-secondary">12 episodes &middot; &#9733; 8.2</p>
+          
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">Friends enjoy camping in peaceful places. Warm food, quiet scenery and slow evenings make up most of the story.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 7+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Frieren: Beyond Journey's End, Barakamon, Hyouka</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-laid-back-camp" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-laid-back-camp">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://yurucamp-jp.translate.goog/?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc" target="_blank" rel="noopener noreferrer" aria-label="Official Website for Laid-Back Camp">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col" id="g-mystery">
+        <div class="card h-100">
+         
+          <img src="images/detective-conan.jpg" class="card-img-top" alt="Detective Conan cast with logo" style="height:150px;object-fit:cover;object-position:center 15%;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#3a5ba9;color:#ffffff">Mystery</span></div>
+            <h3 class="h6 card-title">Detective Conan</h3>
+            <p class="small text-body-secondary">1100+ episodes &middot; &#9733; 8.2</p>
+         
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A teenage detective is turned into a child and keeps solving cases while hiding who he really is.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Hyouka, Steins;Gate</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-conan" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-conan">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://www.tms-e.co.jp/global/alltitles/conan/" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Detective Conan">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100">
+        
+          <img src="images/hyouka.jpg" class="card-img-top" alt="Hyouka artwork with Oreki" style="height:150px;object-fit:cover;object-position:center 25%;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#3a5ba9;color:#ffffff">Mystery</span> <span class="badge rounded-pill" style="background:#ee7fb4;color:#0c1230">Slice of life</span></div>
+            <h3 class="h6 card-title">Hyouka</h3>
+            <p class="small text-body-secondary">22 episodes &middot; &#9733; 8.0</p>
+          
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A student who likes to save his energy is pulled into small school mysteries by his friends in the literature club.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Frieren: Beyond Journey's End, Barakamon, Laid-Back Camp</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-hyouka" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-hyouka">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://www.kyotoanimation.co.jp/en/works/hyouka/" target="_blank" rel="noopener noreferrer" aria-label="Official Website for Hyouka">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col" id="g-scifi">
+        <div class="card h-100">
+         
+          <img src="images/dr-stone.jpg" class="card-img-top" alt="Dr. Stone logo with Senku" style="height:150px;object-fit:cover;object-position:center 35%;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#5ec3f0;color:#0c1230">Science fiction</span> <span class="badge rounded-pill" style="background:#f2872e;color:#0c1230">Adventure</span></div>
+            <h3 class="h6 card-title">Dr. Stone</h3>
+            <p class="small text-body-secondary">24 (Season 1) episodes &middot; &#9733; 8.2</p>
+         
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">After humanity is frozen as stone, a science-loving teenager sets out to rebuild civilisation using knowledge and experiments.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 13+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Naruto, One Piece, Hunter x Hunter</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-dr-stone" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-dr-stone">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://1-dr--stone-jp.translate.goog/?_x_tr_enc=1&_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Dr. Stone">Official Website</a>
+          </div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card h-100">
+          
+          <img src="images/steins-gate.jpg" class="card-img-top" alt="Steins;Gate cast with logo" style="height:150px;object-fit:cover;object-position:center 30%;background:#fff">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex flex-wrap gap-1 mb-2"><span class="badge rounded-pill" style="background:#5ec3f0;color:#0c1230">Science fiction</span> <span class="badge rounded-pill" style="background:#3a5ba9;color:#ffffff">Mystery</span></div>
+            <h3 class="h6 card-title">Steins;Gate</h3>
+            <p class="small text-body-secondary">24 episodes &middot; &#9733; 9.1</p>
+           
+            <details class="mt-auto">
+              <summary class="btn btn-warning btn-sm">View more</summary>
+              <p class="small mt-2 mb-1">A self-styled mad scientist finds a way to send messages to the past and learns that small changes can have big effects.</p>
+              <p class="small mb-1"><strong>Age guide:</strong> 16+</p>
+              <p class="small mb-0"><strong>Similar:</strong> Gintama, Detective Conan, Hyouka</p>
+            </details>
+
+            <input type="checkbox" class="btn-check" id="s-steins-gate" autocomplete="off">
+            <label class="btn btn-outline-secondary btn-sm mt-2" for="s-steins-gate">Want to watch</label>
+            <a class="btn btn-danger btn-sm mt-2" href="https://steinsgate-jp.translate.goog/?_x_tr_sl=ja&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=sc" target="_blank" rel="noopener noreferrer"  aria-label="Official Website for Steins;Gate">Official Website</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="guide" class="mb-5">
+    <h2 class="fw-bold">Genre guide</h2>
+    <p class="text-body-secondary">A genre is a group of stories with a similar style or theme. One anime can belong to more than one genre.</p>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr><th scope="col">Genre</th><th scope="col">Examples</th><th scope="col">Suits viewers who like</th><th scope="col">Colour on website</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+          <td><span class="badge rounded-pill" style="background:#e5484d;color:#0c1230">Action</span></td>
+          <td>Naruto, Demon Slayer</td>
+          <td>Battles and fast movement</td>
+          <td>Red</td>
+        </tr>
+
+          <tr>
+            <td><span class="badge rounded-pill" style="background:#f2872e;color:#0c1230">Adventure</span></td>
+            <td>One Piece, Hunter x Hunter</td>
+            <td>Journeys and exploring</td>
+            <td>Orange</td>
+          </tr>
+
+          <tr>
+            <td><span class="badge rounded-pill" style="background:#9b6dff;color:#0c1230">Fantasy</span></td>
+            <td>Frieren, Fullmetal Alchemist: Brotherhood</td>
+            <td>Magic and imaginary worlds</td>
+            <td>Purple</td>
+          </tr>
+
+          <tr>
+            <td><span class="badge rounded-pill" style="background:#3dbb6a;color:#0c1230">Sports</span></td>
+            <td>Haikyu!!, Blue Lock</td>
+            <td>Competition and training</td>
+            <td>Green</td>
+          </tr>
+
+          <tr>
+            <td><span class="badge rounded-pill" style="background:#f0c43a;color:#0c1230">Comedy</span></td>
+            <td>Spy x Family, Gintama</td>
+            <td>Funny situations</td>
+            <td>Yellow</td>
+          </tr>
+
+          <tr>
+            <td><span class="badge rounded-pill" style="background:#ee7fb4;color:#0c1230">Slice of life</span></td>
+            <td>Barakamon, Laid-Back Camp</td>
+            <td>Calm stories about daily life</td>
+            <td>Pink</td>
+          </tr>
+
+          <tr>
+            <td><span class="badge rounded-pill" style="background:#3a5ba9;color:#ffffff">Mystery</span></td>
+            <td>Detective Conan, Hyouka</td>
+            <td>Clues and puzzles</td>
+            <td>Dark blue</td>
+          </tr>
+
+          <tr>
+            <td><span class="badge rounded-pill" style="background:#5ec3f0;color:#0c1230">Science fiction</span></td>
+            <td>Dr. Stone, Steins;Gate</td>
+            <td>Science, technology and time</td>
+            <td>Light blue</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h5 mt-4">How to use ORDER</h3>
+    <ol class="list-group list-group-numbered" style="max-width:560px">
+      <li class="list-group-item">Open the Home page.</li>
+      <li class="list-group-item">Choose a genre button.</li>
+      <li class="list-group-item">Look through the anime cards.</li>
+      <li class="list-group-item">Press View more on a title you like.</li>
+      <li class="list-group-item">Tick Want to watch.</li>
+    </ol>
+  </section>
+
+  
+  <section id="quiz" class="mb-5">
+    <h2 class="fw-bold">Anime quiz</h2>
+    <p class="text-body-secondary">Pick one answer for each question. Your score is at the bottom.</p>
+    <form class="quiz" style="max-width:560px">
+      <fieldset class="mb-4">
+        <legend class="h6">1. What does the Japanese word &#38918; (jun) mean?</legend>
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q1" id="q1-0" autocomplete="off">
+          <label class="form-check-label" for="q1-0">Story</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input right" type="radio" name="q1" id="q1-1" autocomplete="off">
+          <label class="form-check-label" for="q1-1">Order</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q1" id="q1-2" autocomplete="off">
+          <label class="form-check-label" for="q1-2">Journey</label>
+        </div>
+
+        <p class="yes small text-success mt-1 mb-0">Correct!</p>
+        <p class="no small text-danger mt-1 mb-0">Not quite. The answer is: Order.</p>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h6">2. In Naruto, what does the young ninja dream of becoming?</legend>
+        <div class="form-check">
+          <input class="form-check-input right" type="radio" name="q2" id="q2-0" autocomplete="off">
+          <label class="form-check-label" for="q2-0">The leader of his village</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q2" id="q2-1" autocomplete="off">
+          <label class="form-check-label" for="q2-1">A pirate</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q2" id="q2-2" autocomplete="off">
+          <label class="form-check-label" for="q2-2">A scientist</label>
+        </div>
+
+        <p class="yes small text-success mt-1 mb-0">Correct!</p>
+        <p class="no small text-danger mt-1 mb-0">Not quite. The answer is: The leader of his village.</p>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h6">3. What is the crew in One Piece searching for?</legend>
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q3" id="q3-0" autocomplete="off">
+          <label class="form-check-label" for="q3-0">A cure</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q3" id="q3-1" autocomplete="off">
+          <label class="form-check-label" for="q3-1">A lost city</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input right" type="radio" name="q3" id="q3-2" autocomplete="off">
+          <label class="form-check-label" for="q3-2">A legendary treasure</label>
+        </div>
+
+        <p class="yes small text-success mt-1 mb-0">Correct!</p>
+        <p class="no small text-danger mt-1 mb-0">Not quite. The answer is: A legendary treasure.</p>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h6">4. In Dr. Stone, what has happened to humanity?</legend>
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q4" id="q4-0" autocomplete="off">
+          <label class="form-check-label" for="q4-0">It has moved to space</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input right" type="radio" name="q4" id="q4-1" autocomplete="off">
+          <label class="form-check-label" for="q4-1">It has been frozen as stone</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q4" id="q4-2" autocomplete="off">
+          <label class="form-check-label" for="q4-2">It has lost its memory</label>
+        </div>
+
+        <p class="yes small text-success mt-1 mb-0">Correct!</p>
+        <p class="no small text-danger mt-1 mb-0">Not quite. The answer is: It has been frozen as stone.</p>
+      </fieldset>
+
+      <fieldset class="mb-4">
+        <legend class="h6">5. In Steins;Gate, where can messages be sent?</legend>
+        <div class="form-check">
+          <input class="form-check-input right" type="radio" name="q5" id="q5-0" autocomplete="off">
+          <label class="form-check-label" for="q5-0">To the past</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q5" id="q5-1" autocomplete="off">
+          <label class="form-check-label" for="q5-1">To another planet</label>
+        </div>
+
+        <div class="form-check">
+          <input class="form-check-input wrong" type="radio" name="q5" id="q5-2" autocomplete="off">
+          <label class="form-check-label" for="q5-2">To a fantasy world</label>
+        </div>
+
+        <p class="yes small text-success mt-1 mb-0">Correct!</p>
+        <p class="no small text-danger mt-1 mb-0">Not quite. The answer is: To the past.</p>
+      </fieldset>
+
+      <p class="score fw-bold" aria-live="polite">Score: </p>
+      <button type="reset" class="btn btn-outline-secondary">Try again</button>
+    </form>
+  </section>
+
+  <section id="about" class="mb-5">
+    <h2 class="fw-bold">About ORDER</h2>
+    <p class="text-body-secondary col-lg-8">
+      ORDER is a student web design project. Information about anime is spread across many places, so beginners
+      often do not know where to start. ORDER puts short, clear information in one simple website that works on
+      mobiles, tablets and computers. Every title shows an age guidance label because some anime is not suitable
+      for younger viewers.
+    </p>
+  </section>
+
+  
+  <section id="contact" class="mb-5">
+    <h2 class="fw-bold">Send feedback</h2>
+    <p class="small text-body-secondary">This first version only demonstrates the form. It does not send messages to a server.</p>
+    <form method="dialog" style="max-width:560px">
+      <div class="mb-3">
+        <label for="fname" class="form-label">Name</label>
+        <input type="text" class="form-control" id="fname" name="name" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="femail" class="form-label">Email</label>
+        <input type="email" class="form-control" id="femail" name="email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="fmsg" class="form-label">Message</label>
+        <textarea class="form-control" id="fmsg" name="message" rows="4" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-warning">Send feedback</button>
+      
+    </form>
+  </section>
+</main>
+
+<footer class="border-top py-4 text-center small text-body-secondary">
+  <div class="container">ORDER is a student project. Ratings are approximate fan scores and age labels are a suggestion.</div>
+</footer>
+
+</body>
+</html>
